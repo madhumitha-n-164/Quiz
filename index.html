@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantitative Aptitude Master</title>
+    <style>
+        :root {
+            --primary-dark: #030226;
+            --primary-medium: #010130;
+            --primary-light: #18185e;
+            --accent: #4a47e3;
+            --correct: #4CAF50;
+            --incorrect: #F44336;
+            --text-light: #f5f5f5;
+            --text-muted: #b0b0b0;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: var(--primary-dark);
+            background: linear-gradient(78deg, var(--primary-dark) 34%, var(--primary-medium) 79%, var(--primary-light) 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--card-border);
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            color: var(--text-light);
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            border: 1px solid var(--card-border);
+            height: fit-content;
+        }
+        
+        .sidebar h2 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: var(--text-light);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        
+        .topics-list {
+            list-style: none;
+        }
+        
+        .topics-list li {
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .topics-list li:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .topics-list li.active {
+            background: var(--accent);
+            font-weight: 500;
+        }
+        
+        .quiz-container {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            border: 1px solid var(--card-border);
+        }
+        
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 4px;
+            transition: width 0.3s;
+        }
+        
+        .question-count {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+        
+        .question-text {
+            font-size: 20px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+        
+        .question-image {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .options-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .option.correct {
+            background: rgba(76, 175, 80, 0.2);
+            border-color: var(--correct);
+        }
+        
+        .option.incorrect {
+            background: rgba(244, 67, 54, 0.2);
+            border-color: var(--incorrect);
+        }
+        
+        .option-prefix {
+            background: var(--primary-light);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .option-text {
+            flex: 1;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #3a37c7;
+        }
+        
+        button:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            cursor: not-allowed;
+        }
+        
+        .score-container {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .score-container h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        
+        .score {
+            font-size: 48px;
+            font-weight: bold;
+            color: var(--accent);
+            margin-bottom: 30px;
+        }
+        
+        .explanation {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: none;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: var(--accent);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 40px;
+            color: var(--incorrect);
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .quiz-container {
+                order: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a href="#" class="logo">Quantitative Aptitude Master</a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Articles</a></li>
+                    <li><a href="#">Contests</a></li>
+                    <li><a href="#">Progress</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h2>Topics</h2>
+                <ul class="topics-list" id="topics-list">
+                    <li class="active" data-topic="all">All Topics</li>
+                    <!-- Topics will be loaded dynamically -->
+                </ul>
+            </div>
+            
+            <div class="quiz-container">
+                <div id="loading" class="loading">Loading questions...</div>
+                
+                <div id="quiz-content" style="display: none;">
+                    <div class="quiz-header">
+                        <h2 id="quiz-topic">Numbers</h2>
+                        <div class="score-display">Score: <span id="score">0</span></div>
+                    </div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress" id="progress-bar" style="width: 0%;"></div>
+                    </div>
+                    
+                    <div class="question-count" id="question-count">Question 1 of 10</div>
+                    
+                    <div class="question-text" id="question-text">
+                        <!-- Question will be loaded here -->
+                    </div>
+                    
+                    <img src="#" class="question-image" id="question-image" alt="Question illustration">
+                    
+                    <div class="options-container" id="options-container">
+                        <!-- Options will be loaded here -->
+                    </div>
+                    
+                    <div class="explanation" id="explanation">
+                        <div class="explanation-title">Solution:</div>
+                        <p id="explanation-text"></p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="prev-btn" onclick="previousQuestion()" disabled>Previous</button>
+                        <button id="next-btn" onclick="nextQuestion()" disabled>Next Question</button>
+                        <button id="submit-btn" onclick="checkAnswer()" disabled>Submit Answer</button>
+                    </div>
+                </div>
+                
+                <div id="error-message" class="error" style="display: none;">
+                    Failed to load questions. Please check if the JSON file exists at the specified path.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Embedded JSON data (to avoid CORS issues with local files)
+        const quizData = {
+            "title": "Quantitative Aptitude Master",
+            "questions": [
+                {
+                    "id": 1,
+                    "topic": "Numbers",
+                    "question": "When a number is successively divided by 35, 45, 55, we get 18, 28, and 38 as the remainder, respectively. What is the smallest such number?",
+                    "options": [
+                        {"id": "A", "text": "3448"},
+                        {"id": "B", "text": "3520"},
+                        {"id": "C", "text": "3620"},
+                        {"id": "D", "text": "3712"}
+                    ],
+                    "correctAnswer": "A",
+                    "explanation": "Take LCM of divisors 35, 45, 55, we get 3465. Then find common remainder: 35-18 = 17, 45-28 = 17, 55-38 = 17. Common remainder is 17. Now, LCM - common remainder = 3465-17 = 3448. Thus, 3448 is the required answer.",
+                    "image": null,
+                    "difficulty": "Medium"
+                },
+                {
+                    "id": 2,
+                    "topic": "Numbers",
+                    "question": "To find HCF of two numbers by long division method where the last divisor is 6 and the sequence of quotients from top to bottom is 3,1,4. Find both the numbers?",
+                    "options": [
+                        {"id": "A", "text": "114 and 30"},
+                        {"id": "B", "text": "120 and 36"},
+                        {"id": "C", "text": "102 and 24"},
+                        {"id": "D", "text": "108 and 32"}
+                    ],
+                    "correctAnswer": "A",
+                    "explanation": "Basically, we successively multiply the divisors with the result of the previous stage and add the corresponding remainder. 6 x 4 + 0 = 24, 24 x 1 + 6 = 30, 30 x 3 + 24 = 114. Thus, 114 and 30 is the required answer.",
+                    "image": null,
+                    "difficulty": "Medium"
+                },
+                {
+                    "id": 3,
+                    "topic": "Numbers",
+                    "question": "What would be the maximum value of 'B' in the following equation: 1 2 B + B 4 C + C 6 7 = 1035",
+                    "options": [
+                        {"id": "A", "text": "8"},
+                        {"id": "B", "text": "9"},
+                        {"id": "C", "text": "7"},
+                        {"id": "D", "text": "6"}
+                    ],
+                    "correctAnswer": "A",
+                    "explanation": "Only the leftmost part of the number can be of two or more digits. From column 1, we can infer that B + C = 8. For maximum 'B', we put C = 0. Therefore, B = 8. Verification: 128 + 840 + 067 = 1035.",
+                    "image": null,
+                    "difficulty": "Hard"
+                },
+                {
+                    "id": 4,
+                    "topic": "LCM and HCF",
+                    "question": "Find the greatest number that will divide 72, 96, and 120, leaving the same remainder in each case.",
+                    "options": [
+                        {"id": "A", "text": "24"},
+                        {"id": "B", "text": "18"},
+                        {"id": "C", "text": "12"},
+                        {"id": "D", "text": "36"}
+                    ],
+                    "correctAnswer": "A",
+                    "explanation": "To find the greatest number that will divide these numbers leaving the same remainder, we need to find the Highest Common Factor (HCF) of the differences between the numbers. The differences are: 96 - 72 = 24, 120 - 96 = 24. HCF(24, 24) = 24.",
+                    "image": null,
+                    "difficulty": "Medium"
+                },
+                {
+                    "id": 5,
+                    "topic": "Percentages",
+                    "question": "A defect-finding machine rejects 0.085% of all cricket bats. Find the number of bats manufactured on a particular day if it is given that on that day, the machine rejected only 34 bats.",
+                    "options": [
+                        {"id": "A", "text": "40,000"},
+                        {"id": "B", "text": "35,000"},
+                        {"id": "C", "text": "42,000"},
+                        {"id": "D", "text": "38,000"}
+                    ],
+                    "correctAnswer": "A",
+                    "explanation": "Let the total number of bats on that day be n. 0.085% of n = 34 ⇒ (0.085/100) × n = 34 ⇒ n = 34 × (100/0.085) ⇒ n = 40,000.",
+                    "image": null,
+                    "difficulty": "Easy"
+                }
+            ],
+            "topics": [
+                {"id": 1, "name": "Numbers", "questionCount": 15},
+                {"id": 2, "name": "LCM and HCF", "questionCount": 10},
+                {"id": 3, "name": "Percentages", "questionCount": 10},
+                {"id": 4, "name": "Ratio and Proportion", "questionCount": 12},
+                {"id": 5, "name": "Profit and Loss", "questionCount": 10},
+                {"id": 6, "name": "Average", "questionCount": 12},
+                {"id": 7, "name": "Problem on Age", "questionCount": 12},
+                {"id": 8, "name": "Simple Interest", "questionCount": 15},
+                {"id": 9, "name": "Compound Interest", "questionCount": 15},
+                {"id": 10, "name": "Mixture and Alligations", "questionCount": 15}
+            ]
+        };
+
+        // Global variables
+        let allQuestions = quizData.questions;
+        let filteredQuestions = [...allQuestions];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        
+        // DOM elements
+        const quizContent = document.getElementById('quiz-content');
+        const loadingElement = document.getElementById('loading');
+        const errorElement = document.getElementById('error-message');
+        const questionText = document.getElementById('question-text');
+        const questionImage = document.getElementById('question-image');
+        const optionsContainer = document.getElementById('options-container');
+        const explanationElement = document.getElementById('explanation');
+        const explanationText = document.getElementById('explanation-text');
+        const progressBar = document.getElementById('progress-bar');
+        const questionCount = document.getElementById('question-count');
+        const scoreElement = document.getElementById('score');
+        const quizTopic = document.getElementById('quiz-topic');
+        const topicsList = document.getElementById('topics-list');
+        const submitBtn = document.getElementById('submit-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        
+        // Initialize the quiz
+        function initializeQuiz() {
+            // Populate topics list
+            populateTopics(quizData.topics);
+            
+            // Initialize the quiz
+            if (filteredQuestions.length > 0) {
+                loadingElement.style.display = 'none';
+                quizContent.style.display = 'block';
+                loadQuestion();
+            } else {
+                showError('No questions found.');
+            }
+        }
+        
+        // Populate topics list from JSON data
+        function populateTopics(topics) {
+            // Clear existing topics (except the "All Topics" item)
+            while (topicsList.children.length > 1) {
+                topicsList.removeChild(topicsList.lastChild);
+            }
+            
+            // Add topics from JSON
+            topics.forEach(topic => {
+                const li = document.createElement('li');
+                li.textContent = topic.name;
+                li.setAttribute('data-topic', topic.name.toLowerCase().replace(/\s+/g, '-'));
+                li.setAttribute('data-id', topic.id);
+                li.addEventListener('click', () => filterQuestionsByTopic(topic.name));
+                topicsList.appendChild(li);
+            });
+        }
+        
+        // Filter questions by topic
+        function filterQuestionsByTopic(topicName) {
+            // Update active class
+            document.querySelectorAll('#topics-list li').forEach(li => {
+                li.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            if (topicName === 'all') {
+                filteredQuestions = [...allQuestions];
+            } else {
+                filteredQuestions = allQuestions.filter(q => q.topic === topicName);
+            }
+            
+            // Update UI
+            quizTopic.textContent = topicName;
+            
+            // Reset quiz state
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreElement.textContent = '0';
+            loadQuestion();
+        }
+        
+        // Display error message
+        function showError(message) {
+            loadingElement.style.display = 'none';
+            errorElement.style.display = 'block';
+            errorElement.textContent = message;
+        }
+        
+        // Load the current question
+        function loadQuestion() {
+            if (filteredQuestions.length === 0) {
+                showError('No questions available for this topic.');
+                return;
+            }
+            
+            const question = filteredQuestions[currentQuestionIndex];
+            questionText.textContent = question.question;
+            
+            // Clear previous options
+            optionsContainer.innerHTML = '';
+            
+            // Add new options
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-prefix">${option.id}</div>
+                    <div class="option-text">${option.text}</div>
+                `;
+                optionElement.addEventListener('click', () => selectOption(optionElement, index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Show/hide image if available
+            if (question.image) {
+                questionImage.src = question.image;
+                questionImage.style.display = 'block';
+            } else {
+                questionImage.style.display = 'none';
+            }
+            
+            // Hide explanation
+            explanationElement.style.display = 'none';
+            
+            // Update progress
+            const progressPercentage = ((currentQuestionIndex + 1) / filteredQuestions.length) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            questionCount.textContent = `Question ${currentQuestionIndex + 1} of ${filteredQuestions.length}`;
+            
+            // Update button states
+            submitBtn.disabled = true;
+            nextBtn.disabled = true;
+            prevBtn.disabled = currentQuestionIndex === 0;
+        }
+        
+        // Handle option selection
+        function selectOption(optionElement, optionIndex) {
+            // Remove selected class from all options
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            optionElement.classList.add('selected');
+            selectedOption = optionIndex;
+            submitBtn.disabled = false;
+        }
+        
+        // Check the selected answer
+        function checkAnswer() {
+            const question = filteredQuestions[currentQuestionIndex];
+            const options = document.querySelectorAll('.option');
+            
+            // Find the index of the correct answer
+            const correctIndex = question.options.findIndex(opt => opt.id === question.correctAnswer);
+            
+            if (selectedOption === correctIndex) {
+                options[selectedOption].classList.add('correct');
+                score++;
+                scoreElement.textContent = score;
+            } else {
+                options[selectedOption].classList.add('incorrect');
+                options[correctIndex].classList.add('correct');
+            }
+            
+            // Show explanation
+            explanationText.textContent = question.explanation;
+            explanationElement.style.display = 'block';
+            
+            // Disable further selection
+            document.querySelectorAll('.option').forEach(option => {
+                option.removeEventListener('click', selectOption);
+            });
+            
+            // Update button states
+            submitBtn.disabled = true;
+            nextBtn.disabled = false;
+        }
+        
+        // Move to the next question
+        function nextQuestion() {
+            if (currentQuestionIndex < filteredQuestions.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion();
+            } else {
+                // Show results
+                showResults();
+            }
+        }
+        
+        // Move to the previous question
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+            }
+        }
+        
+        // Show quiz results
+        function showResults() {
+            quizContent.innerHTML = `
+                <div class="score-container">
+                    <h2>Quiz Completed!</h2>
+                    <div class="score">${score}/${filteredQuestions.length}</div>
+                    <p>You've completed the ${quizTopic.textContent} quiz. Your performance: ${Math.round((score/filteredQuestions.length)*100)}%</p>
+                    <button onclick="resetQuiz()">Try Again</button>
+                </div>
+            `;
+        }
+        
+        // Reset the quiz
+        function resetQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            scoreElement.textContent = '0';
+            loadQuestion();
+            // Recreate the quiz content
+            quizContent.innerHTML = document.getElementById('quiz-content').innerHTML;
+            // Reinitialize event listeners
+            initializeEventListeners();
+        }
+        
+        // Initialize event listeners for the quiz controls
+        function initializeEventListeners() {
+            document.getElementById('prev-btn').addEventListener('click', previousQuestion);
+            document.getElementById('next-btn').addEventListener('click', nextQuestion);
+            document.getElementById('submit-btn').addEventListener('click', checkAnswer);
+        }
+        
+        // Initialize the quiz when the page loads
+        document.addEventListener('DOMContentLoaded', initializeQuiz);
+    </script>
+</body>
+</html>
